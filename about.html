@@ -35,11 +35,13 @@ body{min-height:100vh;min-height:100dvh}
 <link rel="stylesheet" href="cursor.css">
 <script src="cursor.js" defer></script>
 <style>.page article h2{margin-top:1.6rem}.page article img{max-width:100%;width: min(100%, 680px)}.page article li{margin:.35rem 0}</style>
+<link rel="stylesheet" href="page-motion.css">
 </head>
 <body class="">
-<nav aria-label="Portfolio"><a href="portfolio.html">Choose a view</a><a href="about.html">About Me</a><a href="experience.html">Experience</a><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="contact.html">Contact</a></nav><main class="page"><a id="back" href="easy-view.html">Back to Easy View</a>
+<nav aria-label="Portfolio"><a href="about.html">About Me</a><a href="experience.html">Experience</a><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="contact.html">Contact</a><a href="workshop.html">Interactive View</a></nav><main class="page"><a id="back" href="index.html">Back to portfolio</a>
 <article><h1>About Me</h1>
 <h2>Hardware with a heartbeat.</h2><p>I’m Zakariya, a computer engineering student building toward embedded systems engineering through hands-on electronics, firmware, and sensor-driven projects.</p>
+<!-- Add a portrait or lab photo here with an img or figure element. -->
 <img loading="lazy" src="assets/images/hero-circuit.svg" alt="Abstract circuit board illustration with a glowing lime green center and fine technical traces">
 <p><strong>Currently building:</strong> <a href="hardware.html#ebike">Solar-powered e-bike charging and lock</a></p>
 <h2>Build it. Test it. Understand it.</h2>
@@ -50,7 +52,9 @@ body{min-height:100vh;min-height:100dvh}
 <h2>Education</h2><h3>University of Georgia</h3><p>Athens, Georgia · August 2026 – May 2030<br>Bachelor of Science in Computer Engineering · College of Engineering</p>
 <p><strong>Relevant coursework:</strong> Intro to Computing and Programming, Intro to Electrical/Computer Engineering, Calculus I &amp; II, and physics of mechanics, waves, thermodynamics, electricity and magnetism, optics, and modern physics.</p>
 <p>International Baccalaureate Diploma and High School Diploma, Norcross High School · May 2026</p>
-</article></main>
+</article>
+<div class="next-page"><a class="action primary" href="experience.html">Next page · Experience</a></div>
+</main>
 <script>
 const here = new URLSearchParams(location.search);
 if (here.has('x')) {
