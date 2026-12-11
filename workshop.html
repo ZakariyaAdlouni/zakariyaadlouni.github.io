@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive View | Zakariya Adlouni</title>
+<style>
+:root{color-scheme:dark;--ink:#ecf0ee;--muted:#afc3bf;--accent:#a6d6ff;--line:#365058;background:#101c23;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main,nav,footer{width:min(1040px,92%);margin:auto}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:4px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.7rem,9vw,6.2rem);letter-spacing:-.075em;line-height:.98;margin:.35em 0 .18em}h2{line-height:1.15;margin-top:0}p{max-width:62ch}header{padding:2.4rem 0 1.75rem}header p{color:var(--muted);font-size:1.15rem}
+button,.action{font:600 1rem system-ui;padding:.65rem 1rem;color:var(--ink);background:#202f38;border:1px solid #597673;border-radius:5px;cursor:pointer;display:inline-block;text-decoration:none;min-height:44px}
+.primary{background:var(--accent);color:#102639;border-color:transparent}.actions,.controls{display:flex;gap:.55rem;flex-wrap:wrap}
+:focus-visible{outline:3px solid #ffcc83;outline-offset:4px}
+.workshop{background:#152630;border:1px solid var(--line);padding:clamp(.65rem,2vw,1.35rem);border-radius:9px;margin-bottom:2rem}
+canvas{width:100%;display:block;aspect-ratio:2.5;image-rendering:pixelated;background:#15202d}
+.controls{align-items:center;margin-top:.8rem}.controls button{touch-action:none;user-select:none}.hint{color:var(--muted);margin:.5rem 0}.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.exhibit{background:#172830;border:1px solid var(--line);padding:1.25rem;border-radius:7px;scroll-margin-top:1rem}.exhibit:target{border-color:var(--accent)}.exhibit p{margin-bottom:0;color:var(--muted)}footer{padding:2rem 0}
+</style>
+<style>
+body{min-height:100vh;min-height:100dvh}
+.mode-picker{min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding:2rem 0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;max-width:740px}
+.mode{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:8px;background:#172830;text-decoration:none}
+.mode strong{display:block;font-size:1.2rem}.mode span{color:var(--muted);display:block;margin-top:.35rem}
+.mode:hover{border-color:var(--accent)}.mode.play{background:#203e59}
+.page{padding:clamp(2rem,7vw,5rem) 0}.page h1{margin-top:1.5rem}.page article{max-width:740px}
+.page img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:7px}
+.game{overflow:hidden}.game main{position:relative;width:100%;height:100vh;height:100dvh;margin:0}
+.game canvas{width:100%;height:100%;aspect-ratio:auto;touch-action:pan-y}.game canvas:focus-visible{outline-offset:-4px}
+.hud{position:absolute;inset:0 0 auto;display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem;background:#101c23e8}
+.game .controls{position:absolute;inset:auto 0 0;margin:0;padding:.65rem 1rem .85rem;background:#101c23e8}
+.game .controls p{width:100%;margin:0;font-size:.9rem}.game button:disabled{opacity:.55;cursor:default}
+</style>
+<style>@media (hover: hover) and (pointer: fine) { .game canvas { cursor: none; } }</style>
+<style>
+.station-prompt {
+  position: absolute;
+  left: clamp(5.5rem, var(--station-x), calc(100% - 5.5rem));
+  top: clamp(4.5rem, var(--station-y), 75%);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  padding: .3rem .65rem;
+  border: 1px solid var(--station-color);
+  border-radius: 5px;
+  background: #101c23f5;
+  text-align: center;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.station-prompt strong { display: block; color: var(--station-color); }
+.station-prompt span { font-size: .875rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .station-prompt:not([hidden]) { animation: station-prompt-in 150ms ease-out both; }
+}
+@keyframes station-prompt-in {
+  from { opacity: 0; transform: translate(-50%, 5px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+</style>
+</head>
+<body class="game">
+
+<main>
+<canvas id="world" width="400" height="160" tabindex="0" aria-label="Pixel-art engineering workshop" aria-describedby="instructions nearby">Browse the exhibits through Easy View.</canvas>
+<div class="station-prompt" id="station-prompt" aria-hidden="true" hidden>
+<strong></strong><span></span>
+</div>
+<div class="hud"><a class="action" id="exit" href="portfolio.html">Choose a view</a><a class="action" href="easy-view.html">Easy View</a></div>
+<div class="controls" aria-label="Workshop controls">
+<p class="hint" id="instructions">A / D or arrow keys to move · W / ↑ / Space to jump · E to inspect</p>
+<button data-move="left">Left</button><button data-move="right">Right</button><button id="jump">Jump</button><button id="inspect" disabled>Inspect</button>
+<p class="hint" id="nearby" role="status"></p>
+</div>
+</main>
+<script>
+const canvas = document.querySelector('#world');
+const ctx = canvas.getContext('2d');
+const art = {};
+for (const [name, file] of Object.entries({
+  idle: 'Idle.png', walk: 'walk.png', jump: 'jump.png',
+  draft: 'Draft.png', scope: 'Oscilloscope.png', bench: 'workbench.png', lab: 'lab-background.png',
+  about: 'notebook.png', experience: 'project-board.png',
+  software: 'terminal.png', contact: 'mail-tray.png'
+})) {
+  art[name] = new Image();
+  art[name].src = 'assets/' + file;
+}
+const loaded = image => image.complete && image.naturalWidth > 0;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const nearby = document.querySelector('#nearby');
+const exit = document.querySelector('#exit');
+const inspect = document.querySelector('#inspect');
+const prompt = document.querySelector('#station-prompt');
+const promptTitle = prompt.querySelector('strong');
+const promptHint = prompt.querySelector('span');
+const touchControls = window.matchMedia('(hover: none) and (pointer: coarse)');
+function updatePromptHint() {
+  promptHint.textContent = touchControls.matches ? 'Tap Inspect' : 'Press E to inspect';
+}
+touchControls.addEventListener('change', updatePromptHint);
+updatePromptHint();
+
+// The x coordinates are in canvas pixels. IDs match the HTML sections.
+const stations = [
+  { x: 120, id: 'about', label: 'About Me', color: '#adcfe0' },
+  { x: 360, id: 'experience', label: 'Experience', color: '#ffcc83' },
+  { x: 600, id: 'software', label: 'Software', color: '#a6d6ff' },
+  { x: 840, id: 'hardware', label: 'Hardware', color: '#ebada3' },
+  { x: 1080, id: 'contact', label: 'Contact', color: '#c9bbf6' }
+];
+const wallSectionWidth = 400;
+const roomWidth = 3 * wallSectionWidth;
+const floor = 129;
+
+function nearestStationX(item, x) {
+  return item.x + Math.round((x - item.x) / roomWidth) * roomWidth;
+}
+const spawnX = stations[0].x - 42;
+const savedX = Number(new URLSearchParams(location.search).get('x') ?? spawnX);
+const player = { x: Number.isFinite(savedX) ? savedX % (2 * roomWidth) : spawnX, y: floor, vy: 0, facing: 1 };
+const keys = new Set();
+const heldPointers = new Map();
+const left = ['a', 'arrowleft'];
+const right = ['d', 'arrowright'];
+const jumpKeys = ['w', 'arrowup', ' '];
+let station;
+
+function jump() {
+  if (player.y === floor) player.vy = -175;
+}
+
+function openStation() {
+  if (!station) return;
+  const position = new URLSearchParams({ x: String(Math.round(player.x) % (2 * roomWidth)) });
+  history.replaceState(null, '', '?' + position);
+  location.href = station.id + '.html?' + position;
+}
+
+canvas.focus({ preventScroll: true });
+inspect.addEventListener('click', openStation);
+document.querySelector('#jump').addEventListener('click', jump);
+canvas.addEventListener('keydown', event => {
+  const key = event.key.toLowerCase();
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (![...left, ...right, ...jumpKeys, 'e', 'enter', 'escape'].includes(key)) return;
+  event.preventDefault();
+  keys.add(key);
+  if (event.repeat) return;
+  if (jumpKeys.includes(key)) jump();
+  if (key === 'e' || key === 'enter') openStation();
+  if (key === 'escape') exit.focus();
+});
+window.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
+canvas.addEventListener('blur', () => keys.clear());
+window.addEventListener('blur', () => { keys.clear(); heldPointers.clear(); });
+
+for (const button of document.querySelectorAll('[data-move]')) {
+  button.addEventListener('pointerdown', event => {
+    button.setPointerCapture(event.pointerId);
+    heldPointers.set(event.pointerId, button.dataset.move);
+  });
+  button.addEventListener('lostpointercapture', event => heldPointers.delete(event.pointerId));
+  button.addEventListener('click', event => {
+    if (event.detail === 0) {
+      player.x += button.dataset.move === 'left' ? -12 : 12;
+    }
+  });
+}
+
+function rectangle(color, x, y, width, height) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), width, height);
+}
+
+function drawBlueprint(x, y) {
+  rectangle('#28272580', x + 2, y + 2, 39, 27);
+  rectangle('#344853', x, y, 39, 27);
+  rectangle('#466371', x + 2, y + 2, 35, 23);
+  for (let col = 4; col < 35; col += 4) rectangle('#4f6d7b', x + col, y + 3, 1, 20);
+  for (let row = 4; row < 24; row += 4) rectangle('#4f6d7b', x + 3, y + row, 33, 1);
+  const ink = '#afc6c7';
+  // Top and side views of a small instrument enclosure.
+  rectangle(ink, x + 6, y + 6, 16, 1);
+  rectangle(ink, x + 6, y + 15, 16, 1);
+  rectangle(ink, x + 6, y + 7, 1, 8);
+  rectangle(ink, x + 21, y + 7, 1, 8);
+  rectangle('#7f9fa9', x + 10, y + 9, 8, 4);
+  rectangle(ink, x + 8, y + 8, 1, 1);
+  rectangle(ink, x + 19, y + 13, 1, 1);
+  rectangle(ink, x + 26, y + 8, 8, 1);
+  rectangle(ink, x + 26, y + 13, 8, 1);
+  rectangle(ink, x + 26, y + 9, 1, 4);
+  rectangle(ink, x + 33, y + 9, 1, 4);
+  rectangle('#829da5', x + 6, y + 19, 16, 1);
+  rectangle(ink, x + 6, y + 18, 1, 3);
+  rectangle(ink, x + 21, y + 18, 1, 3);
+  rectangle(ink, x + 26, y + 20, 8, 1);
+  rectangle('#c7b490', x + 3, y - 1, 5, 3);
+  rectangle('#c7b490', x + 31, y - 1, 5, 3);
+}
+
+function drawSchematic(x, y) {
+  rectangle('#2a252380', x + 2, y + 2, 25, 23);
+  rectangle('#b1a58b', x, y, 25, 23);
+  rectangle('#c9bda2', x + 1, y + 1, 23, 21);
+  const ink = '#5d6661';
+  // A signal trace, chip pins, junctions, and a ground symbol.
+  rectangle(ink, x + 3, y + 7, 7, 1);
+  rectangle(ink, x + 9, y + 7, 1, 5);
+  rectangle(ink, x + 9, y + 11, 5, 1);
+  rectangle('#888c7a', x + 14, y + 8, 5, 8);
+  for (let pin = 0; pin < 3; pin++) {
+    rectangle(ink, x + 12, y + 9 + pin * 2, 2, 1);
+    rectangle(ink, x + 19, y + 9 + pin * 2, 3, 1);
+  }
+  rectangle(ink, x + 5, y + 7, 1, 8);
+  rectangle(ink, x + 3, y + 14, 5, 1);
+  rectangle(ink, x + 4, y + 16, 3, 1);
+  rectangle('#9a7c68', x + 4, y + 19, 7, 1);
+  rectangle('#9a7c68', x + 15, y + 19, 6, 1);
+  rectangle('#7c674a', x + 11, y - 1, 2, 2);
+}
+
+function drawWallDetails() {
+  // Keep the drawings on clear concrete panels between neighboring exhibits.
+  drawSchematic(226, 77); // About Me to Experience
+  drawBlueprint(459, 74); // Experience to Software
+  drawSchematic(713, 77); // Software to Hardware
+  drawBlueprint(928, 73); // Hardware to Contact
+  drawSchematic(971, 77);
+  drawSchematic(1130, 78); // Contact to About Me
+}
+
+function drawRoom(mirrored) {
+  const floorBack = floor - 13;
+  if (loaded(art.lab)) {
+    const lab = art.lab;
+    const wallHeight = Math.round(lab.naturalHeight * 0.911);
+    ctx.save();
+    if (mirrored) {
+      ctx.translate(roomWidth, 0);
+      ctx.scale(-1, 1);
+    }
+    for (let x = 0; x < roomWidth; x += wallSectionWidth) {
+      ctx.save();
+      ctx.translate(x, 0);
+      if ((x / wallSectionWidth) % 2) {
+        ctx.translate(wallSectionWidth, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(lab, 0, 0, lab.naturalWidth, wallHeight, 0, 0, wallSectionWidth, floorBack);
+      ctx.drawImage(lab, 0, wallHeight, lab.naturalWidth, lab.naturalHeight - wallHeight,
+        0, floorBack, wallSectionWidth, 160 - floorBack);
+      ctx.restore();
+    }
+    ctx.restore();
+  } else {
+    rectangle('#304755', 0, floor, roomWidth, 160 - floor);
+    for (let x = 0; x < roomWidth; x += 20) {
+      rectangle('#243548', x, 0, 1, floor);
+      rectangle('#304755', x + 1, floor + 7, 18, 22);
+    }
+    rectangle('#304655', 0, 76, roomWidth, 2);
+    rectangle('#304755', 0, floorBack, roomWidth, floor - floorBack);
+    rectangle('#8eb8a7', 0, floorBack, roomWidth, 2);
+  }
+  drawWallDetails();
+  for (const item of stations) {
+    const { x, color } = item;
+    const benchLoaded = loaded(art.bench);
+    const counter = benchLoaded ? floor - 18 : 108;
+    const propX = benchLoaded ? x + 5 : x;
+    rectangle('#191b2190', x - 19, floor - 2, 40, 4);
+    rectangle('#191b2145', x - 22, floor - 1, 46, 2);
+    if (benchLoaded) {
+      ctx.drawImage(art.bench, x - 20, floor - 24, 40, 24);
+    } else {
+      rectangle('#344f5a', x - 18, counter, 36, 5);
+      rectangle('#344f5a', x - 16, counter + 5, 4, 16);
+      rectangle('#344f5a', x + 12, counter + 5, 4, 16);
+    }
+    if (item.id === 'hardware' && loaded(art.scope)) {
+      ctx.save();
+      ctx.translate(propX, counter);
+      ctx.scale(-1, 1);
+      ctx.drawImage(art.scope, -12, -19, 24, 24);
+      ctx.restore();
+    } else if (art[item.id] && loaded(art[item.id])) {
+      const prop = art[item.id];
+      const placement = {
+        about: { width: 18, flatten: .78, offset: 0 },
+        experience: { width: 24, flatten: 1, offset: 8 },
+        software: { width: 20, flatten: 1, offset: 0 },
+        contact: { width: 16, flatten: .85, offset: 0 }
+      }[item.id];
+      const { width, flatten, offset } = placement;
+      const height = Math.round(width * prop.naturalHeight / prop.naturalWidth * flatten);
+      const left = propX - Math.round(width / 2);
+      if (item.id === 'about' || item.id === 'contact') {
+        rectangle('#17232c66', left + 1, counter, width - 2, 1);
+      }
+      ctx.drawImage(prop, left, counter - height - offset, width, height);
+    } else {
+      rectangle(color, propX - 10, counter - 22, 20, 16);
+      rectangle('#243544', propX - 7, counter - 19, 14, 9);
+      rectangle(color, propX - 2, counter - 6, 4, 6);
+    }
+  }
+}
+
+function draw(now, moving) {
+  const scale = canvas.height / 160;
+  const viewWidth = canvas.width / scale;
+  const cameraLeft = player.x - viewWidth / 2;
+  const offsetPixels = Math.round(-cameraLeft * scale);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  rectangle('#192735', 0, 0, canvas.width, canvas.height);
+  ctx.setTransform(scale, 0, 0, scale, offsetPixels, 0);
+  ctx.imageSmoothingEnabled = false;
+
+  const firstRoom = Math.floor(cameraLeft / roomWidth);
+  const lastRoom = Math.floor((cameraLeft + viewWidth) / roomWidth);
+  for (let room = firstRoom; room <= lastRoom; room++) {
+    ctx.save();
+    ctx.translate(room * roomWidth, 0);
+    // Alternate the wall art so the same texture edges meet at each seam.
+    drawRoom(room % 2 !== 0);
+    ctx.restore();
+  }
+  if (station) {
+    prompt.style.setProperty('--station-x', Math.round(nearestStationX(station, player.x) * scale + offsetPixels) + 'px');
+    prompt.style.setProperty('--station-y', Math.round(51 * scale) + 'px');
+  }
+  const { x, y, facing } = player;
+  const airborne = y < floor;
+  const animate = !reducedMotion.matches;
+  const pose = airborne && animate && loaded(art.jump) ? 'jump'
+    : moving && animate && loaded(art.walk) ? 'walk'
+    : loaded(art.idle) ? 'idle' : 'draft';
+  if (loaded(art[pose])) {
+    const jumpFrame = player.vy < -45 ? 4 : player.vy > 45 ? 6 : 5;
+    const frame = pose === 'jump' ? jumpFrame : pose === 'walk' ? Math.floor(now / 150) % 8 : 0;
+    const size = pose === 'draft' ? 32 : 96;
+    // Align the visible feet to the physics origin, including the airborne poses.
+    const baseline = pose === 'jump' ? { 4: 88, 5: 78, 6: 87 }[frame] : 93;
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(facing, 1);
+    ctx.drawImage(art[pose], frame * size, 0, size, size, -15, -Math.round(baseline / 3), 32, 32);
+    ctx.restore();
+    return;
+  }
+  rectangle('#eec48f', x - 5, y - 22, 10, 9);
+  rectangle('#20313c', x + (facing > 0 ? 2 : -3), y - 19, 2, 2);
+  rectangle('#a6d6ff', x - 6, y - 13, 12, 9);
+  rectangle('#d2e1e3', x - 5, y - 4, 4, 4);
+  rectangle('#d2e1e3', x + 1, y - 4, 4, 4);
+}
+
+function resize() {
+  const bounds = canvas.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.round(bounds.width));
+  canvas.height = Math.max(1, Math.round(bounds.height));
+}
+window.addEventListener('resize', resize);
+resize();
+
+let lastTime = performance.now();
+function frame(now) {
+  const dt = Math.min((now - lastTime) / 1000, .04);
+  lastTime = now;
+  const pointerDirections = [...heldPointers.values()];
+  const movingLeft = left.some(key => keys.has(key)) || pointerDirections.includes('left');
+  const movingRight = right.some(key => keys.has(key)) || pointerDirections.includes('right');
+  const direction = Number(movingRight) - Number(movingLeft);
+  if (direction) player.facing = direction;
+  player.x += direction * 118 * dt;
+  player.vy += 460 * dt;
+  player.y = Math.min(floor, player.y + player.vy * dt);
+  if (player.y === floor) player.vy = 0;
+
+  const nextStation = stations.find(item => Math.abs(nearestStationX(item, player.x) - player.x) <= 22);
+  if (nextStation !== station || !nearby.textContent) {
+    station = nextStation;
+    inspect.disabled = !station;
+    prompt.hidden = !station;
+    if (station) {
+      promptTitle.textContent = station.label;
+      prompt.style.setProperty('--station-color', station.color);
+    }
+    nearby.textContent = station ? station.label + ' available to inspect.' : 'Walk up to a station to inspect it.';
+  }
+  draw(now, direction !== 0);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

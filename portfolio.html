@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Zakariya Adlouni</title>
+<style>
+:root{color-scheme:dark;--ink:#ecf0ee;--muted:#afc3bf;--accent:#a6d6ff;--line:#365058;background:#101c23;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main,nav,footer{width:min(1040px,92%);margin:auto}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:4px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.7rem,9vw,6.2rem);letter-spacing:-.075em;line-height:.98;margin:.35em 0 .18em}h2{line-height:1.15;margin-top:0}p{max-width:62ch}header{padding:2.4rem 0 1.75rem}header p{color:var(--muted);font-size:1.15rem}
+button,.action{font:600 1rem system-ui;padding:.65rem 1rem;color:var(--ink);background:#202f38;border:1px solid #597673;border-radius:5px;cursor:pointer;display:inline-block;text-decoration:none;min-height:44px}
+.primary{background:var(--accent);color:#102639;border-color:transparent}.actions,.controls{display:flex;gap:.55rem;flex-wrap:wrap}
+:focus-visible{outline:3px solid #ffcc83;outline-offset:4px}
+.workshop{background:#152630;border:1px solid var(--line);padding:clamp(.65rem,2vw,1.35rem);border-radius:9px;margin-bottom:2rem}
+canvas{width:100%;display:block;aspect-ratio:2.5;image-rendering:pixelated;background:#15202d}
+.controls{align-items:center;margin-top:.8rem}.controls button{touch-action:none;user-select:none}.hint{color:var(--muted);margin:.5rem 0}.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.exhibit{background:#172830;border:1px solid var(--line);padding:1.25rem;border-radius:7px;scroll-margin-top:1rem}.exhibit:target{border-color:var(--accent)}.exhibit p{margin-bottom:0;color:var(--muted)}footer{padding:2rem 0}
+</style>
+<style>
+body{min-height:100vh;min-height:100dvh}
+.mode-picker{min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding:2rem 0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;max-width:740px}
+.mode{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:8px;background:#172830;text-decoration:none}
+.mode strong{display:block;font-size:1.2rem}.mode span{color:var(--muted);display:block;margin-top:.35rem}
+.mode:hover{border-color:var(--accent)}.mode.play{background:#203e59}
+.page{padding:clamp(2rem,7vw,5rem) 0}.page h1{margin-top:1.5rem}.page article{max-width:740px}
+.page img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:7px}
+.game{overflow:hidden}.game main{position:relative;width:100%;height:100vh;height:100dvh;margin:0}
+.game canvas{width:100%;height:100%;aspect-ratio:auto;touch-action:pan-y}.game canvas:focus-visible{outline-offset:-4px}
+.hud{position:absolute;inset:0 0 auto;display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem;background:#101c23e8}
+.game .controls{position:absolute;inset:auto 0 0;margin:0;padding:.65rem 1rem .85rem;background:#101c23e8}
+.game .controls p{width:100%;margin:0;font-size:.9rem}.game button:disabled{opacity:.55;cursor:default}
+</style>
+<link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
+</head>
+<body class="">
+
+<main class="mode-picker">
+<h1>Zakariya Adlouni</h1>
+<p>Computer engineering student at the University of Georgia building toward embedded systems engineering.</p>
+<div class="modes" aria-label="Choose how to view the portfolio">
+<a class="mode" href="easy-view.html"><strong>Easy View</strong><span>Browse experience, projects, and contact information.</span></a>
+<a class="mode play" href="workshop.html"><strong>Interactive View</strong><span>Explore the pixel workshop and inspect exhibits.</span></a>
+</div>
+</main>
+</body>
+</html>

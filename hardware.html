@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware | Zakariya Adlouni</title>
+<style>
+:root{color-scheme:dark;--ink:#ecf0ee;--muted:#afc3bf;--accent:#a6d6ff;--line:#365058;background:#101c23;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main,nav,footer{width:min(1040px,92%);margin:auto}nav{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:4px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.7rem,9vw,6.2rem);letter-spacing:-.075em;line-height:.98;margin:.35em 0 .18em}h2{line-height:1.15;margin-top:0}p{max-width:62ch}header{padding:2.4rem 0 1.75rem}header p{color:var(--muted);font-size:1.15rem}
+button,.action{font:600 1rem system-ui;padding:.65rem 1rem;color:var(--ink);background:#202f38;border:1px solid #597673;border-radius:5px;cursor:pointer;display:inline-block;text-decoration:none;min-height:44px}
+.primary{background:var(--accent);color:#102639;border-color:transparent}.actions,.controls{display:flex;gap:.55rem;flex-wrap:wrap}
+:focus-visible{outline:3px solid #ffcc83;outline-offset:4px}
+.workshop{background:#152630;border:1px solid var(--line);padding:clamp(.65rem,2vw,1.35rem);border-radius:9px;margin-bottom:2rem}
+canvas{width:100%;display:block;aspect-ratio:2.5;image-rendering:pixelated;background:#15202d}
+.controls{align-items:center;margin-top:.8rem}.controls button{touch-action:none;user-select:none}.hint{color:var(--muted);margin:.5rem 0}.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.exhibit{background:#172830;border:1px solid var(--line);padding:1.25rem;border-radius:7px;scroll-margin-top:1rem}.exhibit:target{border-color:var(--accent)}.exhibit p{margin-bottom:0;color:var(--muted)}footer{padding:2rem 0}
+</style>
+<style>
+body{min-height:100vh;min-height:100dvh}
+.mode-picker{min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding:2rem 0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;max-width:740px}
+.mode{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:8px;background:#172830;text-decoration:none}
+.mode strong{display:block;font-size:1.2rem}.mode span{color:var(--muted);display:block;margin-top:.35rem}
+.mode:hover{border-color:var(--accent)}.mode.play{background:#203e59}
+.page{padding:clamp(2rem,7vw,5rem) 0}.page h1{margin-top:1.5rem}.page article{max-width:740px}
+.page img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:7px}
+.game{overflow:hidden}.game main{position:relative;width:100%;height:100vh;height:100dvh;margin:0}
+.game canvas{width:100%;height:100%;aspect-ratio:auto;touch-action:pan-y}.game canvas:focus-visible{outline-offset:-4px}
+.hud{position:absolute;inset:0 0 auto;display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem;background:#101c23e8}
+.game .controls{position:absolute;inset:auto 0 0;margin:0;padding:.65rem 1rem .85rem;background:#101c23e8}
+.game .controls p{width:100%;margin:0;font-size:.9rem}.game button:disabled{opacity:.55;cursor:default}
+</style>
+<link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
+<style>.page article h2{margin-top:1.6rem}.page article img{max-width:100%;width: min(100%, 680px)}.page article li{margin:.35rem 0}</style>
+</head>
+<body class="">
+<nav aria-label="Portfolio"><a href="portfolio.html">Choose a view</a><a href="about.html">About Me</a><a href="experience.html">Experience</a><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="contact.html">Contact</a></nav><main class="page"><a id="back" href="easy-view.html">Back to Easy View</a>
+<article><h1>Hardware</h1>
+<h2>Projects in motion.</h2><p>Small systems. Real constraints. A lot of learning between the first sketch and the first successful test.</p><section id="ebike"><h2>Solar e-bike charger &amp; lock mechanism</h2><p><strong>In progress · UGA IEEE team project</strong></p>
+<img loading="lazy" src="assets/images/project-1.svg" alt="Illustrated block diagram of a solar-powered e-bike charging and locking system">
+<p>A team project developing an automated charging and locking concept around a Raspberry Pi 5, solar power, and a custom mechanical design.</p>
+<ul><li>Exploring bike recognition, charging control, and battery monitoring as coordinated system functions.</li><li>Integrating AC-to-DC power conversion with embedded power control for charging and live status monitoring.</li><li>Designing a motor-driven lock in CAD, with I²C communication for remote access.</li></ul>
+<p>Raspberry Pi 5 · Embedded Systems · Power Conversion · CAD · I²C</p></section><section id="ultrasonic"><h2>Ultrasonic sensor alert system</h2><p><strong>Individual project · August 2025</strong></p>
+<img loading="lazy" src="assets/images/project-2.svg" alt="Illustration of an ultrasonic distance sensor sweeping across a 180-degree field">
+<p>An Arduino-based distance detection prototype that sweeps an ultrasonic sensor through 46 positions and responds to nearby objects.</p>
+<ul><li>Used a servo motor to scan across a 180° range for multi-directional detection.</li><li>Wrote Arduino C++ firmware to read distances every 400 ms and control two output devices.</li><li>Triggered programmed responses from live sensor readings and proximity thresholds.</li></ul><p>Arduino · C++ · Ultrasonic Sensor · Servo</p></section><h2>Hardware toolkit</h2><p>Sensors and actuators · Embedded integration · Basic circuitry · Electronic prototyping · GPIO · Autodesk Fusion</p>
+</article></main>
+<script>
+const here = new URLSearchParams(location.search);
+if (here.has('x')) {
+  const back = document.querySelector('#back');
+  back.href = 'workshop.html?' + new URLSearchParams({ x: here.get('x') });
+  back.textContent = 'Return to workshop';
+}
+</script>
+</body>
+</html>
