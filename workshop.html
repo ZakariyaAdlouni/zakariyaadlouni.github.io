@@ -37,7 +37,7 @@ body{min-height:100vh;min-height:100dvh}
 .station-prompt {
   position: absolute;
   left: clamp(5.5rem, var(--station-x), calc(100% - 5.5rem));
-  top: clamp(4.5rem, var(--station-y), 75%);
+  top: clamp(4.5rem, var(--station-y), calc(100% - 8rem));
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 1rem);
@@ -331,7 +331,7 @@ function draw(now, moving) {
   }
   if (station) {
     prompt.style.setProperty('--station-x', Math.round(nearestStationX(station, player.x) * scale + offsetPixels) + 'px');
-    prompt.style.setProperty('--station-y', Math.round(51 * scale) + 'px');
+    prompt.style.setProperty('--station-y', Math.round(92 * scale) + 'px');
   }
   const { x, y, facing } = player;
   const airborne = y < floor;
