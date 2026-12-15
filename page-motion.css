@@ -20,4 +20,4 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.next-page { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.next-page { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }

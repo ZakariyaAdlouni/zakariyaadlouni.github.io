@@ -42,13 +42,17 @@ body{min-height:100vh;min-height:100dvh}
 <article><h1>Contact</h1>
 <h2>Let’s make something real.</h2><p>I’m open to conversations about embedded systems, engineering projects, and opportunities to learn and contribute.</p>
 <ul><li><a href="mailto:adlounizakariya@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/zakariya-adlouni">LinkedIn</a></li><li><a href="https://github.com/ZakariyaAdlouni">GitHub</a></li></ul>
-</article></main>
+</article>
+<div class="next-page"><a class="action" id="return-workshop" href="workshop.html">Return to workshop</a></div>
+</main>
 <script>
 const here = new URLSearchParams(location.search);
 if (here.has('x')) {
   const back = document.querySelector('#back');
   back.href = 'workshop.html?' + new URLSearchParams({ x: here.get('x') });
   back.textContent = 'Return to workshop';
+  const returnButton = document.querySelector('#return-workshop');
+  returnButton.href = 'workshop.html?' + new URLSearchParams({ x: here.get('x') });
 }
 </script>
 </body>

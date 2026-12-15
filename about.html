@@ -39,21 +39,12 @@ body{min-height:100vh;min-height:100dvh}
 </head>
 <body class="">
 <nav aria-label="Portfolio"><a href="about.html">About Me</a><a href="experience.html">Experience</a><a href="software.html">Software</a><a href="hardware.html">Hardware</a><a href="contact.html">Contact</a><a href="workshop.html">Interactive View</a></nav><main class="page"><a id="back" href="index.html">Back to portfolio</a>
-<article><h1>About Me</h1>
-<h2>Hardware with a heartbeat.</h2><p>I’m Zakariya, a computer engineering student building toward embedded systems engineering through hands-on electronics, firmware, and sensor-driven projects.</p>
-<!-- Add a portrait or lab photo here with an img or figure element. -->
-<img loading="lazy" src="assets/images/hero-circuit.svg" alt="Abstract circuit board illustration with a glowing lime green center and fine technical traces">
-<p><strong>Currently building:</strong> <a href="hardware.html#ebike">Solar-powered e-bike charging and lock</a></p>
-<h2>Build it. Test it. Understand it.</h2>
-<p>I’m a computer engineering student at the University of Georgia with a hands-on interest in embedded systems and practical problem solving.</p>
-<p>My work so far has taken me from Arduino sensor experiments to a team-built solar e-bike charger and electronic lock. I enjoy connecting the pieces: writing firmware, integrating sensors and actuators, and learning how a complete system behaves outside the code editor.</p>
-<p>Through IEEE’s First-Year Council, I’m building engineering skills alongside a community of people who like to make things work.</p>
-<ul><li>Two hands-on engineering projects</li><li>130+ photos and videos for local clients</li><li>IEEE First-Year Council member</li></ul>
-<h2>Education</h2><h3>University of Georgia</h3><p>Athens, Georgia · August 2026 – May 2030<br>Bachelor of Science in Computer Engineering · College of Engineering</p>
-<p><strong>Relevant coursework:</strong> Intro to Computing and Programming, Intro to Electrical/Computer Engineering, Calculus I &amp; II, and physics of mechanics, waves, thermodynamics, electricity and magnetism, optics, and modern physics.</p>
-<p>International Baccalaureate Diploma and High School Diploma, Norcross High School · May 2026</p>
-</article>
-<div class="next-page"><a class="action primary" href="experience.html">Next page · Experience</a></div>
+<article><h1>About Me</h1><h2>Hardware with a heartbeat.</h2><p>I’m Zakariya, a computer engineering student at the University of Georgia building toward embedded systems engineering through hands-on electronics, firmware, and sensor-driven projects.</p>
+<figure><img loading="lazy" src="assets/images/zakariya-about.jpeg" alt="Zakariya seated outdoors, smiling at the camera"><figcaption>Zakariya Adlouni</figcaption></figure>
+<h2>Education</h2><h3>University of Georgia, College of Engineering</h3><p>Athens, GA · August 2026 – May 2030<br>Bachelor of Science in Computer Engineering</p>
+<p><strong>Relevant coursework:</strong> Intro to Computing and Programming, Intro to Electrical/Computer Engineering, Calculus I and II, Physics of Mechanics, Waves, Thermodynamics, Electricity and Magnetism, Optics, and Modern Physics.</p>
+<h3>Norcross High School</h3><p>Norcross, GA · May 2026<br>International Baccalaureate Diploma and High School Diploma · GPA 4.2</p></article>
+<div class="next-page"><a class="action primary" href="experience.html">Next page · Experience</a><a class="action" id="return-workshop" href="workshop.html">Return to workshop</a></div>
 </main>
 <script>
 const here = new URLSearchParams(location.search);
@@ -61,6 +52,8 @@ if (here.has('x')) {
   const back = document.querySelector('#back');
   back.href = 'workshop.html?' + new URLSearchParams({ x: here.get('x') });
   back.textContent = 'Return to workshop';
+  const returnButton = document.querySelector('#return-workshop');
+  returnButton.href = 'workshop.html?' + new URLSearchParams({ x: here.get('x') });
 }
 </script>
 </body>
