@@ -14,7 +14,7 @@ button,.action{font:600 1rem system-ui;padding:.65rem 1rem;color:var(--ink);back
 :focus-visible{outline:3px solid #ffcc83;outline-offset:4px}
 .workshop{background:#152630;border:1px solid var(--line);padding:clamp(.65rem,2vw,1.35rem);border-radius:9px;margin-bottom:2rem}
 canvas{width:100%;display:block;aspect-ratio:2.5;image-rendering:pixelated;background:#15202d}
-.controls{align-items:center;margin-top:.8rem}.controls button{touch-action:none;user-select:none}.hint{color:var(--muted);margin:.5rem 0}.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.controls{align-items:center;margin-top:.8rem}.controls button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.hint{color:var(--muted);margin:.5rem 0}.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
 .exhibit{background:#172830;border:1px solid var(--line);padding:1.25rem;border-radius:7px;scroll-margin-top:1rem}.exhibit:target{border-color:var(--accent)}.exhibit p{margin-bottom:0;color:var(--muted)}footer{padding:2rem 0}
 </style>
 <style>
@@ -29,7 +29,7 @@ body{min-height:100vh;min-height:100dvh}
 .game{overflow:hidden}.game main{position:relative;width:100%;height:100vh;height:100dvh;margin:0}
 .game canvas{width:100%;height:100%;aspect-ratio:auto;touch-action:pan-y}.game canvas:focus-visible{outline-offset:-4px}
 .hud{position:absolute;inset:0 0 auto;display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem;background:#101c23e8}
-.game .controls{position:absolute;inset:auto 0 0;margin:0;padding:.65rem 1rem .85rem;background:#101c23e8}
+.game .controls{position:absolute;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;inset:auto 0 0;margin:0;padding:.65rem 1rem .85rem;background:#101c23e8}
 .game .controls p{width:100%;margin:0;font-size:.9rem}.game button:disabled{opacity:.55;cursor:default}
 </style>
 <style>@media (hover: hover) and (pointer: fine) { .game canvas { cursor: none; } }</style>
@@ -406,6 +406,7 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
+
 
 
 
