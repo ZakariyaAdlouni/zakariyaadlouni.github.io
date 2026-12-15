@@ -37,11 +37,11 @@ body{min-height:100vh;min-height:100dvh}
 .station-prompt {
   position: absolute;
   left: clamp(5.5rem, var(--station-x), calc(100% - 5.5rem));
-  top: clamp(4.5rem, var(--station-y), calc(100% - 8rem));
+  top: clamp(1rem, var(--station-y), calc(100% - 8rem));
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 1rem);
-  padding: .3rem .65rem;
+  padding: .4rem .65rem;
   border: 1px solid var(--station-color);
   border-radius: 5px;
   background: #101c23f5;
@@ -331,7 +331,14 @@ function draw(now, moving) {
   }
   if (station) {
     prompt.style.setProperty('--station-x', Math.round(nearestStationX(station, player.x) * scale + offsetPixels) + 'px');
-    prompt.style.setProperty('--station-y', Math.round(92 * scale) + 'px');
+    const promptY = {
+      about: 87,
+      experience: 70,
+      software: 69,
+      hardware: 72,
+      contact: 67
+    }[station.id];
+    prompt.style.setProperty('--station-y', Math.round(promptY * scale) + 'px');
   }
   const { x, y, facing } = player;
   const airborne = y < floor;
@@ -399,3 +406,14 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
